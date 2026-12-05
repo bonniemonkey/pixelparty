@@ -211,8 +211,8 @@ function drawDemoChef(c, now) { const w=c.canvas.width,h=c.canvas.height; drawCh
 function drawDemoFlood(c, now) {
   const w = c.canvas.width;
   const h = c.canvas.height;
-  const roadLeft = w * .2;
-  const roadWidth = w * .6;
+  const roadLeft = w * .16;
+  const roadWidth = w * .68;
   const scroll = (now / 5) % 42;
   c.fillStyle = '#9ed9d0';
   c.fillRect(0, 0, w, h);
@@ -239,6 +239,7 @@ function drawDemoFlood(c, now) {
   const drawMiniBug = (x, y, color, scale, phase) => {
     c.save();
     c.translate(x, y);
+    c.scale(1, -1);
     const bob = Math.sin(phase * 2) * 1.2 * scale;
     c.translate(0, bob);
     for (let side = -1; side <= 1; side += 2) for (let leg = 0; leg < 3; leg++) {

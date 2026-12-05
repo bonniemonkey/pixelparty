@@ -63,7 +63,7 @@
     return {
       topY: Math.max(72, height * .12),
       bottomY: height * 1.08,
-      topWidth: bottomWidth * .35,
+      topWidth: bottomWidth * .62,
       bottomWidth
     };
   }
@@ -300,6 +300,8 @@
     const legColor = isPlayer ? '#f4bd5e' : '#d1d6c7';
     ctx.save();
     ctx.translate(bug.x, bug.y + crawlBob);
+    // The camera is directly overhead and the crawler faces down the road.
+    ctx.scale(1, -1);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     for (let sideIndex = 0; sideIndex < 2; sideIndex++) {
@@ -385,12 +387,6 @@
     ctx.arc(-bodyWidth * .2, -bodyHeight * .38, 2 * scale, 0, Math.PI * 2);
     ctx.arc(bodyWidth * .2, -bodyHeight * .38, 2 * scale, 0, Math.PI * 2);
     ctx.fill();
-    if (isPlayer) {
-      ctx.fillStyle = '#10151a';
-      ctx.font = `bold ${Math.max(9, 11 * scale)}px Courier New`;
-      ctx.textAlign = 'center';
-      ctx.fillText('YOU', 0, bodyHeight * .16);
-    }
     ctx.restore();
     if (state.debugHitboxes) {
       const box = hitbox(bug);
