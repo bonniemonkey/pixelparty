@@ -305,6 +305,27 @@
     ctx.translate(bug.x, bug.y + crawlBob);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
+    ctx.fillStyle = 'rgba(5, 12, 15, .32)';
+    ctx.shadowColor = 'rgba(5, 12, 15, .45)';
+    ctx.shadowBlur = 12 * scale;
+    ctx.beginPath();
+    ctx.ellipse(0, bodyHeight * .47, bodyWidth * .48, bodyHeight * .13, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    const drawLegSegment = (fromX, fromY, toX, toY, thickness) => {
+      ctx.strokeStyle = '#10151a';
+      ctx.lineWidth = (thickness + 4) * scale;
+      ctx.beginPath();
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.stroke();
+      ctx.strokeStyle = legColor;
+      ctx.lineWidth = thickness * scale;
+      ctx.beginPath();
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.stroke();
+    };
     for (let sideIndex = 0; sideIndex < 2; sideIndex++) {
       const side = sideIndex === 0 ? -1 : 1;
       for (let legIndex = 0; legIndex < 3; legIndex++) {
@@ -316,32 +337,28 @@
         const kneeX = side * (bodyWidth * .55 + (8 + lift * 7) * scale);
         const kneeY = yOffset + sweep - lift * 7 * scale;
         const footX = side * (bodyWidth * .85 + (13 + lift * 7) * scale);
-        const footY = yOffset - sweep * .7 - lift * 11 * scale;
-        ctx.strokeStyle = legColor;
-        ctx.lineWidth = 7 * scale;
-        ctx.beginPath();
-        ctx.moveTo(attachX, yOffset);
-        ctx.lineTo(kneeX, kneeY);
-        ctx.stroke();
-        ctx.lineWidth = 5 * scale;
-        ctx.beginPath();
-        ctx.moveTo(kneeX, kneeY);
-        ctx.lineTo(footX, footY);
-        ctx.stroke();
+        const plantedY = yOffset + (legIndex === 1 ? 9 : 5) * scale;
+        const footY = lerp(plantedY - sweep * .25, yOffset - 10 * scale, lift);
+        drawLegSegment(attachX, yOffset, kneeX, kneeY, 9);
+        drawLegSegment(kneeX, kneeY, footX, footY, 7);
         ctx.fillStyle = legColor;
         ctx.strokeStyle = '#10151a';
-        ctx.lineWidth = 2 * scale;
+        ctx.lineWidth = 2.5 * scale;
         ctx.beginPath();
-        ctx.arc(kneeX, kneeY, 5 * scale, 0, Math.PI * 2);
+        ctx.arc(kneeX, kneeY, 6 * scale, 0, Math.PI * 2);
         ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#10151a';
+        ctx.lineWidth = 5 * scale;
+        ctx.beginPath();
+        ctx.moveTo(footX - side * 2 * scale, footY);
+        ctx.lineTo(footX + side * 10 * scale, footY);
         ctx.stroke();
         ctx.strokeStyle = legColor;
         ctx.lineWidth = 2.5 * scale;
         ctx.beginPath();
-        ctx.moveTo(footX, footY);
-        ctx.lineTo(footX + side * 9 * scale, footY - 5 * scale);
-        ctx.moveTo(footX, footY);
-        ctx.lineTo(footX + side * 9 * scale, footY + 4 * scale);
+        ctx.moveTo(footX - side * 2 * scale, footY);
+        ctx.lineTo(footX + side * 10 * scale, footY);
         ctx.stroke();
       }
     }
