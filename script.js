@@ -232,8 +232,15 @@ function drawDemoFlood(c, now) {
       const topX = w / 2 + (divider - 1.5) * w * .16;
       const bottomX = w / 2 + (divider - 1.5) * roadWidth / 3;
       const x = topX + (bottomX - topX) * Math.max(0, Math.min(1, markY / h));
-      c.fillStyle = '#f4bd5e';
-      c.fillRect(x - 2, markY, 4, 22);
+      c.strokeStyle = '#f4bd5e';
+      if (markY < h - 10) {
+        c.lineCap = 'round';
+        c.lineWidth = 6;
+        c.beginPath();
+        c.moveTo(x, Math.max(8, markY));
+        c.lineTo(x, Math.min(h - 10, markY + 22));
+        c.stroke();
+      }
     }
   }
   const drawMiniBug = (x, y, color, scale, phase) => {

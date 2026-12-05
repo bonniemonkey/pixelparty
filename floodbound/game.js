@@ -266,18 +266,21 @@
       for (let y = road.topY - 86; y < height; y += 86) {
         const start = y + offset;
         const end = start + 43;
-        const startX = width / 2 + (divider - 1.5) * roadWidthAt(start) / 3;
-        const endX = width / 2 + (divider - 1.5) * roadWidthAt(end) / 3;
-        ctx.fillStyle = 'rgba(244, 189, 94, .82)';
+        const visibleStart = Math.max(start, road.topY + 8);
+        const visibleEnd = Math.min(end, height - 12);
+        if (visibleEnd <= visibleStart) continue;
+        const startX = width / 2 + (divider - 1.5) * roadWidthAt(visibleStart) / 3;
+        const endX = width / 2 + (divider - 1.5) * roadWidthAt(visibleEnd) / 3;
+        ctx.strokeStyle = 'rgba(244, 189, 94, .9)';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(startX - 2, start);
-        ctx.lineTo(startX + 2, start);
-        ctx.lineTo(endX + 6, end);
-        ctx.lineTo(endX - 6, end);
-        ctx.closePath();
-        ctx.fill();
+        ctx.moveTo(startX, visibleStart);
+        ctx.lineTo(endX, visibleEnd);
+        ctx.stroke();
       }
     }
+    ctx.lineCap = 'butt';
     for (let y = road.topY - 70; y < height; y += 70) {
       const markerY = y + offset * .82;
       const markerWidth = 13 + clamp((markerY - road.topY) / height, 0, 1) * 20;
