@@ -330,15 +330,17 @@
       const side = sideIndex === 0 ? -1 : 1;
       for (let legIndex = 0; legIndex < 3; legIndex++) {
         const yOffset = (-bodyHeight * .25) + legIndex * bodyHeight * .25;
-        const phase = bug.walkPhase + legIndex * (Math.PI * 2 / 3) + sideIndex * Math.PI;
+        const tripod = (legIndex + sideIndex) % 2;
+        const phase = bug.walkPhase + tripod * Math.PI;
         const lift = Math.max(0, Math.sin(phase));
-        const sweep = Math.cos(phase) * 5 * scale;
+        const sweep = Math.cos(phase) * 6 * scale;
         const attachX = side * bodyWidth * .32;
         const kneeX = side * (bodyWidth * .55 + (8 + lift * 7) * scale);
         const kneeY = yOffset + sweep - lift * 7 * scale;
         const footX = side * (bodyWidth * .85 + (13 + lift * 7) * scale);
-        const plantedY = yOffset + (legIndex === 1 ? 9 : 5) * scale;
-        const footY = lerp(plantedY - sweep * .25, yOffset - 10 * scale, lift);
+        const stanceOffset = legIndex === 0 ? -9 : legIndex === 2 ? 9 : 2;
+        const plantedY = yOffset + stanceOffset * scale;
+        const footY = lerp(plantedY - sweep * .25, plantedY - 15 * scale, lift);
         drawLegSegment(attachX, yOffset, kneeX, kneeY, 9);
         drawLegSegment(kneeX, kneeY, footX, footY, 7);
         ctx.fillStyle = legColor;

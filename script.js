@@ -268,12 +268,15 @@ function drawDemoFlood(c, now) {
     };
     for (let side = -1; side <= 1; side += 2) for (let leg = 0; leg < 3; leg++) {
       const offset = -16 + leg * 16;
-      const gait = phase + leg * (Math.PI * 2 / 3) + (side === 1 ? Math.PI : 0);
+      const tripod = (leg + (side === 1 ? 1 : 0)) % 2;
+      const gait = phase + tripod * Math.PI;
       const lift = Math.max(0, Math.sin(gait));
       const kneeX = side * (22 + lift * 4) * scale;
       const kneeY = offset * scale - lift * 5 * scale;
       const footX = side * (31 + lift * 5) * scale;
-      const footY = ((offset + 6) * scale) * (1 - lift) + (offset - 8) * scale * lift;
+      const stanceOffset = leg === 0 ? -6 : leg === 2 ? 6 : 2;
+      const plantedY = (offset + stanceOffset) * scale;
+      const footY = plantedY - lift * 10 * scale;
       drawMiniLeg(side * 12 * scale, offset * scale, kneeX, kneeY, 5);
       drawMiniLeg(kneeX, kneeY, footX, footY, 4);
       c.fillStyle = '#f1ead7';
