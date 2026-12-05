@@ -3,7 +3,7 @@
 Pixel Party is a static, school-friendly arcade landing page with three vanilla JavaScript mini-games:
 
 - Fast Food Chef
-- Floodbound
+- Big Crawler
 - Meteor Shooter
 
 ## Run locally

@@ -12,7 +12,7 @@ const startButton = document.querySelector('#start-game');
 
 const games = {
   chef: { title: 'Fast Food Chef', kicker: '// ORDER UP', instructions: 'Click the matching food before the order expires.', controls: 'MOUSE / CLICK' },
-  flood: { title: 'Floodbound', kicker: '// RIDE THE RISE', instructions: 'Steer the raft, collect supplies, and avoid floating debris.', controls: 'A / D / ARROWS / TAP' },
+  flood: { title: 'Big Crawler', kicker: '// PASS THE PACK', instructions: 'Shift across three lanes and pass the slower six-legged bugs.', controls: 'A / D / ARROWS / TAP' },
   meteor: { title: 'Meteor Shooter', kicker: '// CLEAR THE SKY', instructions: 'Move with A / D and press SPACE or click to fire.', controls: 'A / D + SPACE / CLICK' }
 };
 
@@ -208,6 +208,70 @@ function loopDemos(now) {
   requestAnimationFrame(loopDemos);
 }
 function drawDemoChef(c, now) { const w=c.canvas.width,h=c.canvas.height; drawChef(c,w,h,{order:Math.floor(now/1000)%5,timer:3.4,foods:[{type:Math.floor(now/650)%3,x:160+(now/10)%210,y:145,size:25,drift:now/800},{type:2,x:360-(now/16)%160,y:175,size:22,drift:now/900}]},now,false); }
-function drawDemoFlood(c, now) { const w=c.canvas.width,h=c.canvas.height; const waterline=145 + Math.sin(now / 850) * 15; const s={waterline,raftX:w / 2 + Math.sin(now / 630) * 105,supplies:[{x:150+(now/4)%260,y:128,spin:now/500}],debris:[{x:330+(now/8)%150,y:84,size:18,angle:now/700},{x:430-(now/10)%180,y:170,size:23,angle:-now/900}],collected:2,wave:now/500}; drawFlood(c,w,h,s,now,false); }
+function drawDemoFlood(c, now) {
+  const w = c.canvas.width;
+  const h = c.canvas.height;
+  const roadLeft = w * .2;
+  const roadWidth = w * .6;
+  const scroll = (now / 5) % 42;
+  c.fillStyle = '#9ed9d0';
+  c.fillRect(0, 0, w, h);
+  c.fillStyle = '#c5d19f';
+  c.fillRect(0, h * .42, w, h * .58);
+  c.fillStyle = '#1d2731';
+  c.beginPath();
+  c.moveTo(w * .42, 0);
+  c.lineTo(w * .58, 0);
+  c.lineTo(roadLeft + roadWidth, h);
+  c.lineTo(roadLeft, h);
+  c.closePath();
+  c.fill();
+  for (const divider of [1, 2]) {
+    for (let y = -42; y < h + 42; y += 42) {
+      const markY = y + scroll;
+      const topX = w / 2 + (divider - 1.5) * w * .16;
+      const bottomX = w / 2 + (divider - 1.5) * roadWidth / 3;
+      const x = topX + (bottomX - topX) * Math.max(0, Math.min(1, markY / h));
+      c.fillStyle = '#f4bd5e';
+      c.fillRect(x - 2, markY, 4, 22);
+    }
+  }
+  const drawMiniBug = (x, y, color, scale, phase) => {
+    c.save();
+    c.translate(x, y);
+    c.strokeStyle = '#f1ead7';
+    c.lineWidth = 3 * scale;
+    for (let side = -1; side <= 1; side += 2) for (let leg = 0; leg < 3; leg++) {
+      const offset = -16 + leg * 16;
+      const kick = Math.sin(phase + leg * 1.8 + side) * 3;
+      c.beginPath();
+      c.moveTo(side * 12 * scale, offset * scale);
+      c.lineTo(side * (22 + kick) * scale, (offset + kick) * scale);
+      c.lineTo(side * 30 * scale, (offset + 3) * scale);
+      c.stroke();
+    }
+    c.fillStyle = color;
+    c.strokeStyle = '#10151a';
+    c.lineWidth = 3 * scale;
+    c.beginPath();
+    c.ellipse(0, 2 * scale, 18 * scale, 28 * scale, 0, 0, Math.PI * 2);
+    c.fill();
+    c.stroke();
+    c.fillStyle = '#f4bd5e';
+    c.beginPath();
+    c.ellipse(0, -13 * scale, 13 * scale, 10 * scale, 0, 0, Math.PI * 2);
+    c.fill();
+    c.stroke();
+    c.restore();
+  };
+  drawMiniBug(w / 2, h - 46, '#e86e58', 1.2, now / 100);
+  drawMiniBug(w * .37, 48 + (now / 4) % 112, '#82e0c2', .8, now / 120 + 1);
+  drawMiniBug(w * .63, 100 + (now / 5) % 105, '#bc91dd', .78, now / 115 + 3);
+  c.fillStyle = '#10151a';
+  c.font = '500 12px Courier New';
+  c.fillText('LANE 1', 18, 24);
+  c.fillText('LANE 2', w / 2 - 27, 24);
+  c.fillText('LANE 3', w - 68, 24);
+}
 function drawDemoMeteor(c, now) { const w=c.canvas.width,h=c.canvas.height; const rocks=[...Array(5)].map((_,i)=>({x:(i*113+80+(now/18)%(w-80))%w,y:(i*67+(now/5)%(h+100))-50,size:12+(i%3)*5,spin:now/900+i})); drawMeteor(c,w,h,{ship:{x:w/2+Math.sin(now/700)*130},rocks,shots:[{x:w/2,y:(now/2)%h}]},now,false); }
 drawDemos(); requestAnimationFrame(loopDemos);
