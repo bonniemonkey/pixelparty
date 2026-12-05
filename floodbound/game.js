@@ -61,7 +61,7 @@
   function roadGeometry() {
     const bottomWidth = Math.min(width * .88, 820);
     return {
-      topY: Math.max(72, height * .12),
+      topY: 0,
       bottomY: height * 1.08,
       topWidth: bottomWidth,
       bottomWidth
