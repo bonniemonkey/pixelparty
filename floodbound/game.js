@@ -63,7 +63,7 @@
     return {
       topY: Math.max(72, height * .12),
       bottomY: height * 1.08,
-      topWidth: bottomWidth * .62,
+      topWidth: bottomWidth,
       bottomWidth
     };
   }
@@ -300,8 +300,6 @@
     const legColor = isPlayer ? '#f4bd5e' : '#d1d6c7';
     ctx.save();
     ctx.translate(bug.x, bug.y + crawlBob);
-    // The camera is directly overhead and the crawler faces down the road.
-    ctx.scale(1, -1);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     for (let sideIndex = 0; sideIndex < 2; sideIndex++) {
